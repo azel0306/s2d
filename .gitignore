@@ -31,6 +31,9 @@ Thumbs.db
 saved_models/
 result/
 checkpoints/
+image/
+output/
+trial_models/
 *.pt
 *.pth
 *.ckpt

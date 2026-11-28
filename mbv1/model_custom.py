@@ -131,7 +131,7 @@ class SimpleModel(nn.Module):
                 self.cfg = classification
         else:
             self.cfg = cfg
-            print("Using custom cfg:", self.cfg)
+            # print("Using custom cfg:", self.cfg)
             
         self.dummy_layer = dummy_layer
         self.activation = activation
