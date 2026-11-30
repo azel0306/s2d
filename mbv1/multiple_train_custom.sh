@@ -1,16 +1,8 @@
-#!/bin/bash     
+#!/bin/bash
 
-total_layers=3
-total_seeds=10
+source ./timing_lib.sh
 
-bash train_custom.sh $total_layers $total_seeds
-
-total_layers=4
-total_seeds=10
-
-bash train_custom.sh $total_layers $total_seeds
-
-total_layers=5
-total_seeds=10
-
-bash train_custom.sh $total_layers $total_seeds
+for total_layers in 3 4 5; do
+    timing_csv="${TIMING_ROOT}/L${total_layers}_overall.csv"
+    timed "train_custom_L${total_layers}" -- bash train_custom.sh $total_layers 10
+done

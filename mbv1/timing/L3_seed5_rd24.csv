@@ -1,0 +1,8 @@
+timestamp,label,duration_sec,status
+2026-11-29T13:29:32,eigen_layer_0,4,0
+2026-11-29T13:29:35,eigen_layer_1,3,0
+2026-11-29T13:29:40,eigen_layer_2,5,0
+2026-11-29T13:29:40,compute_eigen_custom,12,0
+2026-11-29T13:29:40,index_eigen_custom,0,0
+2026-11-29T13:29:43,main_split_custom,3,0
+2026-11-29T13:30:31,finetune_regression,48,0
