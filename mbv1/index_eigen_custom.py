@@ -2,7 +2,7 @@ import pickle
 import numpy as np
 import sys
 
-HARD_LIMIT = 500  # Default hard limit for eigenvalue thresholding
+HARD_LIMIT = 2000  # Default hard limit for total neurons per group/layer
 
 def eigen(num, layer_num, dataset):
     num = str(num)
@@ -46,8 +46,12 @@ def eigen(num, layer_num, dataset):
         
         # Sort and find threshold
         st = np.argsort(W)
-        grow_rate = 0.3
+        if W.shape[0] < 10: # TODO: Adjust this condition based on your specific requirements
+            grow_rate = 1 # If too few neurons, consider all
+        else: 
+            grow_rate = 0.3
         t = int(grow_rate * W.shape[0])
+
         if (W.shape[0] + t) > HARD_LIMIT:
             if W.shape[0] < HARD_LIMIT:
                 t = HARD_LIMIT - W.shape[0]

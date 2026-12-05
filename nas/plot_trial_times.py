@@ -8,7 +8,7 @@ Produces:
 
 Usage:
     python plot_trial_times.py --run-dir trial_losses/20261110_102715
-    python plot_trial_times.py --run-dir trial_losses/20261110_102715 --save times.png
+    python plot_trial_times.py --run-dir trial_losses/20261124_194338 --save image/1000runs_times.png --no-show
 """
 
 import argparse
