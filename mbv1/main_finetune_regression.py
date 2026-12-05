@@ -113,6 +113,7 @@ if args.custom_model and args.layer == -1:
     subdir1 = f'{args.dataset}_hid{args.total_layers}_{args.hidden_dim}neuron'
     subdir2 = f'run_{args.seed}'
     model_save_path = os.path.join(args.save, subdir1, subdir2, f'{args.dataset}_{str(int(args.rd) + 1)}.pth.tar')
+    print(f"Saving model to {model_save_path}")
 
 elif args.sp and args.layer == -1 and not args.custom_model:
     model_save_path = os.path.join(args.save,'{}_{}.pth.tar'.format(args.dataset, str(int(args.rd) + 1)))
@@ -350,8 +351,10 @@ if test_loss is not None:
     print(f"Saving result in... {result_dir}")
     if not os.path.exists(result_dir):
         os.makedirs(result_dir)
+    save_path = os.path.join(result_dir, f'{args.dataset}_{str(args.rd)}_result.pkl')
+    print(f"Saving result to {save_path}")
     pickle.dump([test_loss, best_loss], 
-                open(os.path.join(result_dir, f'{args.dataset}_{str(args.rd)}_result.pkl'), 'wb')
+                open(save_path, 'wb')
     )
 else:
     print("Skipping result save (only computed A for layer {})".format(args.layer))

@@ -10,8 +10,8 @@ Produces:
   [2] Param count per trial (bar, sorted by trial number)
 
 Usage:
-    python plot_param_counts.py --run-dir trial_losses/20261110_102715
-    python plot_param_counts.py --run-dir trial_losses/20261110_102715 --save params.png
+    python plot_params_counts.py --run-dir trial_losses/20261110_102715
+    python plot_params_counts.py --run-dir trial_losses/20261124_194338 --save image/1000runs_params.png --no-show
 """
 
 import argparse
